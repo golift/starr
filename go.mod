@@ -2,7 +2,7 @@ module golift.io/starr
 
 go 1.25.7
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require golang.org/x/net v0.58.0 // publicsuffix, cookiejar.
 
