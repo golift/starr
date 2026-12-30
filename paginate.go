@@ -169,20 +169,23 @@ func SetPerPage(records, perPage int) int {
 	return perPage
 }
 
-// AdjustPerPage to make sure we don't go over, or ask for more records than exist.
+// LimitRecords cuts a list of collected records down to the number requested.
+// The last page may go past that number, because every page must be the same size.
+// Passing zero for records returns the whole list.
 // This is used by paginated methods in the starr modules.
-// 'records' is the number requested, 'total' is the number in the app,
-// 'collected' is how many we have so far, and 'perPage' is the current perPage setting.
-func AdjustPerPage(records, total, collected, perPage int) int {
-	// Do not ask for more than was requested.
-	if d := records - collected; perPage > d && d > 0 {
-		perPage = d
+func LimitRecords[T any](list []T, records int) []T {
+	if records > 0 && len(list) > records {
+		return list[:records]
 	}
 
-	// Ask for only the known total.
-	if d := total - collected; perPage > d {
-		perPage = d
-	}
+	return list
+}
 
+// AdjustPerPage returns perPage unchanged.
+//
+// Deprecated: The apps find the first record on a page with (page-1)*pageSize.
+// Changing the page size between pages skips some records and repeats others.
+// Use the same page size for every page, and LimitRecords on the result.
+func AdjustPerPage(_, _, _, perPage int) int {
 	return perPage
 }

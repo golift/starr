@@ -75,6 +75,7 @@ func (r *Readarr) GetQueueContext(ctx context.Context, records, perPage int) (*Q
 		if len(queue.Records) >= curr.TotalRecords ||
 			(len(queue.Records) >= records && records != 0) ||
 			len(curr.Records) == 0 {
+			queue.Records = starr.LimitRecords(queue.Records, records)
 			queue.PageSize = curr.TotalRecords
 			queue.TotalRecords = curr.TotalRecords
 			queue.SortDirection = curr.SortDirection
@@ -82,8 +83,6 @@ func (r *Readarr) GetQueueContext(ctx context.Context, records, perPage int) (*Q
 
 			break
 		}
-
-		perPage = starr.AdjustPerPage(records, curr.TotalRecords, len(queue.Records), perPage)
 	}
 
 	return queue, nil
