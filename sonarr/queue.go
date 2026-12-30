@@ -95,6 +95,7 @@ func (s *Sonarr) GetQueueContext(ctx context.Context, records, perPage int) (*Qu
 		if len(queue.Records) >= curr.TotalRecords ||
 			(len(queue.Records) >= records && records != 0) ||
 			len(curr.Records) == 0 {
+			queue.Records = starr.LimitRecords(queue.Records, records)
 			queue.PageSize = curr.TotalRecords
 			queue.TotalRecords = curr.TotalRecords
 			queue.SortDirection = curr.SortDirection
@@ -102,8 +103,6 @@ func (s *Sonarr) GetQueueContext(ctx context.Context, records, perPage int) (*Qu
 
 			break
 		}
-
-		perPage = starr.AdjustPerPage(records, curr.TotalRecords, len(queue.Records), perPage)
 	}
 
 	return queue, nil

@@ -84,6 +84,7 @@ func (r *Readarr) GetHistoryContext(ctx context.Context, records, perPage int) (
 		if len(hist.Records) >= curr.TotalRecords ||
 			(len(hist.Records) >= records && records != 0) ||
 			len(curr.Records) == 0 {
+			hist.Records = starr.LimitRecords(hist.Records, records)
 			hist.PageSize = curr.TotalRecords
 			hist.TotalRecords = curr.TotalRecords
 			hist.SortDirection = curr.SortDirection
@@ -91,8 +92,6 @@ func (r *Readarr) GetHistoryContext(ctx context.Context, records, perPage int) (
 
 			break
 		}
-
-		perPage = starr.AdjustPerPage(records, curr.TotalRecords, len(hist.Records), perPage)
 	}
 
 	return hist, nil

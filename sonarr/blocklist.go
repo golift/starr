@@ -61,6 +61,7 @@ func (s *Sonarr) GetBlockListContext(ctx context.Context, records int) (*BlockLi
 		if len(list.Records) >= curr.TotalRecords ||
 			(len(list.Records) >= records && records != 0) ||
 			len(curr.Records) == 0 {
+			list.Records = starr.LimitRecords(list.Records, records)
 			list.PageSize = curr.TotalRecords
 			list.TotalRecords = curr.TotalRecords
 			list.SortDirection = curr.SortDirection
@@ -68,8 +69,6 @@ func (s *Sonarr) GetBlockListContext(ctx context.Context, records int) (*BlockLi
 
 			break
 		}
-
-		perPage = starr.AdjustPerPage(records, curr.TotalRecords, len(list.Records), perPage)
 	}
 
 	return list, nil
