@@ -37,6 +37,8 @@ type Naming struct {
 	StandardTrackFormat      string `json:"standardTrackFormat"`
 	MultiDiscTrackFormat     string `json:"multiDiscTrackFormat"`
 	ArtistFolderFormat       string `json:"artistFolderFormat"`
+	Separator                string `json:"separator"`
+	NumberStyle              string `json:"numberStyle"`
 }
 
 // GetNaming returns the file naming rules.
