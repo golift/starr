@@ -24,6 +24,8 @@ type Naming struct {
 	ID                       int64  `json:"id"`
 	StandardBookFormat       string `json:"standardBookFormat"`
 	AuthorFolderFormat       string `json:"authorFolderFormat"`
+	Separator                string `json:"separator"`
+	NumberStyle              string `json:"numberStyle"`
 }
 
 // CRF is ColonReplacementFormat, for naming config.

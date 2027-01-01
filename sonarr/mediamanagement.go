@@ -14,27 +14,31 @@ const bpMediaManagement = APIver + "/config/mediaManagement"
 
 // MediaManagement represents the /config/mediamanagement endpoint.
 type MediaManagement struct {
-	UseScriptImport                           bool   `json:"useScriptImport,omitempty"`
-	AutoUnmonitorPreviouslyDownloadedEpisodes bool   `json:"autoUnmonitorPreviouslyDownloadedEpisodes,omitempty"`
-	CopyUsingHardlinks                        bool   `json:"copyUsingHardlinks,omitempty"`
-	CreateEmptySeriesFolders                  bool   `json:"createEmptySeriesFolders,omitempty"`
-	DeleteEmptyFolders                        bool   `json:"deleteEmptyFolders,omitempty"`
-	EnableMediaInfo                           bool   `json:"enableMediaInfo,omitempty"`
-	ImportExtraFiles                          bool   `json:"importExtraFiles,omitempty"`
-	SetPermissionsLinux                       bool   `json:"setPermissionsLinux,omitempty"`
-	SkipFreeSpaceCheckWhenImporting           bool   `json:"skipFreeSpaceCheckWhenImporting,omitempty"`
-	ID                                        int64  `json:"id"`
-	MinimumFreeSpaceWhenImporting             int64  `json:"minimumFreeSpaceWhenImporting"` // 0 or empty not allowed
-	RecycleBinCleanupDays                     int64  `json:"recycleBinCleanupDays,omitempty"`
-	ScriptImportPath                          string `json:"scriptImportPath,omitempty"`
-	ChmodFolder                               string `json:"chmodFolder,omitempty"`
-	ChownGroup                                string `json:"chownGroup"` // empty string is valid
-	DownloadPropersAndRepacks                 string `json:"downloadPropersAndRepacks,omitempty"`
-	EpisodeTitleRequired                      string `json:"episodeTitleRequired,omitempty"`
-	ExtraFileExtensions                       string `json:"extraFileExtensions,omitempty"`
-	FileDate                                  string `json:"fileDate,omitempty"`
-	RecycleBin                                string `json:"recycleBin"` // empty string is valid
-	RescanAfterRefresh                        string `json:"rescanAfterRefresh,omitempty"`
+	UseScriptImport                           bool    `json:"useScriptImport,omitempty"`
+	AutoUnmonitorPreviouslyDownloadedEpisodes bool    `json:"autoUnmonitorPreviouslyDownloadedEpisodes,omitempty"`
+	CopyUsingHardlinks                        bool    `json:"copyUsingHardlinks,omitempty"`
+	CreateEmptySeriesFolders                  bool    `json:"createEmptySeriesFolders,omitempty"`
+	DeleteEmptyFolders                        bool    `json:"deleteEmptyFolders,omitempty"`
+	EnableMediaInfo                           bool    `json:"enableMediaInfo,omitempty"`
+	ImportExtraFiles                          bool    `json:"importExtraFiles,omitempty"`
+	SetPermissionsLinux                       bool    `json:"setPermissionsLinux,omitempty"`
+	SkipFreeSpaceCheckWhenImporting           bool    `json:"skipFreeSpaceCheckWhenImporting,omitempty"`
+	SkipFreeSpaceCheckWhenGrabbing            bool    `json:"skipFreeSpaceCheckWhenGrabbing,omitempty"`
+	ID                                        int64   `json:"id"`
+	MinimumFreeSpaceWhenImporting             int64   `json:"minimumFreeSpaceWhenImporting"` // 0 or empty not allowed
+	RecycleBinCleanupDays                     int64   `json:"recycleBinCleanupDays,omitempty"`
+	SeasonPackUpgradeThreshold                float64 `json:"seasonPackUpgradeThreshold"`
+	ScriptImportPath                          string  `json:"scriptImportPath,omitempty"`
+	ChmodFolder                               string  `json:"chmodFolder,omitempty"`
+	ChownGroup                                string  `json:"chownGroup"` // empty string is valid
+	DownloadPropersAndRepacks                 string  `json:"downloadPropersAndRepacks,omitempty"`
+	EpisodeTitleRequired                      string  `json:"episodeTitleRequired,omitempty"`
+	ExtraFileExtensions                       string  `json:"extraFileExtensions,omitempty"`
+	FileDate                                  string  `json:"fileDate,omitempty"`
+	RecycleBin                                string  `json:"recycleBin"` // empty string is valid
+	RescanAfterRefresh                        string  `json:"rescanAfterRefresh,omitempty"`
+	UserRejectedExtensions                    string  `json:"userRejectedExtensions"`
+	SeasonPackUpgrade                         string  `json:"seasonPackUpgrade,omitempty"`
 }
 
 // GetMediaManagement returns the mediaManagement.

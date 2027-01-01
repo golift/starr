@@ -17,6 +17,8 @@ type MediaManagement struct {
 	SkipFreeSpaceCheckWhenImporting         bool   `json:"skipFreeSpaceCheckWhenImporting"`
 	CopyUsingHardlinks                      bool   `json:"copyUsingHardlinks"`
 	ImportExtraFiles                        bool   `json:"importExtraFiles"`
+	EnableMediaInfo                         bool   `json:"enableMediaInfo"`
+	UseScriptImport                         bool   `json:"useScriptImport"`
 	WatchLibraryForChanges                  bool   `json:"watchLibraryForChanges"`
 	AutoUnmonitorPreviouslyDownloadedTracks bool   `json:"autoUnmonitorPreviouslyDownloadedTracks"`
 	CreateEmptyArtistFolders                bool   `json:"createEmptyArtistFolders"`
@@ -33,6 +35,7 @@ type MediaManagement struct {
 	ChmodFolder                             string `json:"chmodFolder"`
 	ChownGroup                              string `json:"chownGroup"`
 	ExtraFileExtensions                     string `json:"extraFileExtensions"`
+	ScriptImportPath                        string `json:"scriptImportPath"`
 }
 
 // GetMediaManagement returns the mediaManagement.
